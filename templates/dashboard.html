@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+
+{% block title %}EduCore - Dashboard{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-4">
+    <div class="col">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="text-muted m-0">Welcome back, <span class="fw-semibold text-primary">{{ session.user }}</span>.</p>
+    </div>
+</div>
+
+<div class="dashboard-cards">
+    <div class="stat-card primary-theme">
+        <div class="stat-card-left">
+            <span class="stat-title">Total Students</span>
+            <span class="stat-value">{{ total_students }}</span>
+        </div>
+        <div class="stat-icon-wrapper">
+            <i class="bi bi-people-fill"></i>
+        </div>
+    </div>
+
+    <div class="stat-card secondary-theme">
+        <div class="stat-card-left">
+            <span class="stat-title">Active Courses</span>
+            <span class="stat-value">1</span>
+        </div>
+        <div class="stat-icon-wrapper">
+            <i class="bi bi-journal-bookmark-fill"></i>
+        </div>
+    </div>
+
+    <div class="stat-card success-theme">
+        <div class="stat-card-left">
+            <span class="stat-title">Current Semester</span>
+            <span class="stat-value">1</span>
+        </div>
+        <div class="stat-icon-wrapper">
+            <i class="bi bi-calendar-event-fill"></i>
+        </div>
+    </div>
+</div>
+
+<div class="table-card">
+    <div class="table-card-header">
+        <h3 class="table-card-title">Recent Registrations</h3>
+        <a href="{{ url_for('students') }}" class="btn btn-premium-outline">
+            View All <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table custom-table">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll Number</th>
+                    <th>Course</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% if recent_students %}
+                    {% for student in recent_students %}
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center">
+                                    <div class="avatar me-3">
+                                        {{ student.name[0].upper() }}
+                                    </div>
+                                    <span class="fw-semibold">{{ student.name }}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="roll-highlight">{{ student.roll }}</span>
+                            </td>
+                            <td>
+                                <span class="badge-course">{{ student.course }}</span>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center py-5 text-muted">
+                            <i class="bi bi-people fs-1 d-block mb-3 opacity-50"></i>
+                            No students registered yet.
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
