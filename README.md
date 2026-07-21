@@ -17,6 +17,7 @@ A simple web-based Student Management System built with **Flask** and **SQLite**
 
 ## Project Structure
 
+```
 EduCore/
 ├── app.py              # Main Flask app (routes & logic)
 ├── init_db.py          # Creates database.db and seeds admin user
@@ -24,31 +25,31 @@ EduCore/
 ├── requirements.txt     # Python dependencies
 ├── static/css/         # Stylesheets
 └── templates/          # HTML templates
-
+```
 
 ## Setup & Installation
 
 1. Install dependencies:
-    bash
+   ```bash
    pip install -r requirements.txt
-   
+   ```
 
 2. Initialize the database:
-    bash
+   ```bash
    python init_db.py
-   
+   ```
 
 3. Run the app:
-    bash
+   ```bash
    python app.py
-   
+   ```
 
 4. Open `http://127.0.0.1:5000` in your browser.
 
 ## Default Login
 
 | Username | Password |
-|----------------------|
+|---|---|
 | `admin` | `admin123` |
 
 > Demo credentials only — change before real-world use.
